@@ -108,8 +108,74 @@ Congratulations! Multi Language is now supported in your plugin. You can add new
 # MySQL
 
 ## Connect to database
-## Tables
-## Columns
+1. Create a new class and extend `SQLAdapter`.
+````java
+public class TestAdapter extends SQLAdapter {
+
+    public TestAdapter(JavaPlugin plugin, SQLAuth auth) {
+        super(plugin, auth);
+    }
+
+    @Override
+    public void onConnect() {
+        plugin.getLogger().info("MySQL connected.");
+    }
+
+    @Override
+    public void onDisconnect() {
+        plugin.getLogger().info("MySQL disconnected");
+    }
+}
+````
+2. Create a new instance of your new class and `SQLAuth`. Connect to your database using the `connect()` method:
+````java
+public final class TestPlugin extends JavaPlugin {
+
+    private TestAdapter adapter;
+
+    @Override
+    public void onEnable() {
+
+ 
+        SQLAuth auth = new SQLAuth("localhost", 3306, "database", "user", "password");
+        this.adapter = new YourAdapter(this, auth);
+
+        this.adapter.connect();
+
+    }
+
+    @Override
+    public void onDisable() {
+        this.adapter.disconnect();
+    }
+}
+````
+## Tables & Columns
+````java
+public class YourAdapter extends SQLAdapter {
+
+    public YourAdapter(@NotNull JavaPlugin plugin, @NotNull SQLAuth auth) {
+        super(plugin, auth);
+        addTables();
+    }
+
+    private void addTables() {
+
+        // Create new table
+        SQLTable table = new SQLTable("tableName");
+
+        // Create columns
+        SQLColumn uuid = new SQLColumn("uuid", SQLDataType.VARCHAR).setParameter(36).setNotNull(true);
+        SQLColumn coins = new SQLColumn("coins", SQLDataType.INT).setDefaultValue(0);
+
+        // Add Columns to table
+        table.addColumn(uuid).addColumn(coins).setPrimary("uuid");
+
+        // Add table to database
+        addTable(table);
+    }
+}
+````
 ## Insert
 ## Update
 ## Query
