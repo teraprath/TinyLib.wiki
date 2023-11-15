@@ -149,13 +149,21 @@ public final class TestPlugin extends JavaPlugin {
         this.adapter.disconnect();
     }
 }
-Done.
 ````
+## Basic API
+```java
+.connect();
+.disconnect();
+.commit(statement);
+.exists("tableName", "primaryKey"); // Check if row exists
+.query(statement);
+```
+You're done!
 ## Tables & Columns
 ````java
 public class YourAdapter extends SQLAdapter {
 
-    public YourAdapter(@NotNull JavaPlugin plugin, @NotNull SQLAuth auth) {
+    public YourAdapter(JavaPlugin plugin, SQLAuth auth) {
         super(plugin, auth);
         addTables();
     }
@@ -178,8 +186,34 @@ public class YourAdapter extends SQLAdapter {
 }
 ````
 ## Insert
-## Update
+````java                    // Values
+adapter.insert("tableName", Objects...);
+
+// Example
+
+public void onJoin(PlayerJoinEvent e) {
+    Player player = e.getPlayer();
+    UUID uuid = player.getUniqueId();
+    if (!adapter.exists("players", uuid)) {
+        adapter.insert(uuid, 300, true);
+    }
+}
+
+````
+## Update 
+````java
+.update("tableName", primaryKey, "columnName", value);
+````
 ## Query
+````java
+.getString("tableName", primaryKey, "columnName");
+.getInt("tableName", primaryKey, "columnName");
+.getDouble("tableName", primaryKey, "columnName");
+.getFloat("tableName", primaryKey, "columnName");
+.getDate("tableName", primaryKey, "columnName");
+.getObject("tableName", primaryKey, "columnName");
+...
+````
 
 ## Asynchronous Processing
 To process tasks asynchronously, use the following method provided by the Bukkit library.
