@@ -149,6 +149,7 @@ public final class TestPlugin extends JavaPlugin {
         this.adapter.disconnect();
     }
 }
+Done.
 ````
 ## Tables & Columns
 ````java
